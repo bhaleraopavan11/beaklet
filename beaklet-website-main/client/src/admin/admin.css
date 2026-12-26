@@ -1,0 +1,237 @@
+/*
+  Back office only. Every rule starts with .bka so nothing here can change the shop.
+  Colours were generated from Beaklet blue: node palette.mjs --brand "#2C45C4" --mode light
+  Urbanist is the shop's own typeface.
+*/
+.bka {
+  color-scheme: light;
+  --page: #FFFFFF; --surface: #FAFAFA; --surface-2: #F3F3F3; --selected: #EBEBEB;
+  --line: #E4E4E4; --line-strong: #909090; --focus: #2C45C4; --overlay: #00000066;
+  --text: #161616; --text-2: #484848; --text-3: #6A6A6A;
+  --shadow-2: 0 2px 4px #0000001A, 0 12px 32px #0000001F;
+  --action-disabled: #E4E4E4; --on-action-disabled: #6A6A6A;
+  --control: #EEEEEE; --control-hover: #E1E1E1; --control-pressed: #D4D4D4;
+  --lead: #2C45C4; --lead-hover: #3855D5; --lead-pressed: #1D2DAC; --on-lead: #FFFFFF; --on-lead-2: #D0DEFF; --lead-tint: #EAF0FF;
+  --danger: #C31B1F; --danger-hover: #D5322F; --danger-pressed: #A5000F; --on-danger: #FFFFFF; --danger-ink: #C31B1F; --danger-tint: #FFEBE8;
+  --warning-ink: #835700; --warning-tint: #FEEDD7;
+  --success-ink: #007433; --success-tint: #E0F7E4;
+  --info-ink: #0065B0; --info-tint: #E5F2FF;
+
+  min-height: 100dvh;
+  background: var(--page);
+  color: var(--text);
+  font-family: 'Urbanist', system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.45;
+  text-align: left;
+}
+.bka ::selection { background: var(--lead-tint); color: var(--text); }
+.bka h1, .bka h2, .bka h3 { margin: 0; color: var(--text); font-family: inherit; font-weight: 700; line-height: 1.2; letter-spacing: 0; text-transform: none; }
+.bka h1 { font-size: 24px; overflow-wrap: anywhere; }
+.bka h2 { font-size: 17px; }
+.bka h3 { font-size: 15px; margin: 8px 0 4px; }
+.bka p { margin: 0 0 8px; }
+.bka a { color: var(--lead); text-decoration: underline; text-underline-offset: 3px; }
+.bka ul, .bka ol { list-style: none; margin: 0; padding: 0; }
+.bka small { display: block; font-size: 13px; color: var(--text-3); }
+.bka address { font-style: normal; }
+.bka :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.bka .bka-muted { color: var(--text-3); }
+.bka .bka-strong { font-weight: 700; }
+.bka .bka-pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.bka .bka-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+/* Shell */
+.bka .bka-shell { display: grid; grid-template-columns: 232px minmax(0, 1fr); min-height: 100dvh; }
+.bka .bka-side { position: sticky; top: 0; height: 100dvh; overflow: auto; display: flex; flex-direction: column; gap: 2px; padding: 16px 12px; background: var(--surface); border-right: 1px solid var(--line); }
+.bka .bka-brand { padding: 0 12px 12px; color: var(--text-2); }
+.bka .bka-brand strong { color: var(--lead); font-size: 18px; }
+.bka .bka-navlink { display: flex; align-items: center; gap: 12px; min-height: 40px; padding: 8px 12px; border: 0; border-radius: 8px; background: none; color: var(--text-2); font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; }
+.bka .bka-navlink:hover { background: var(--surface-2); }
+.bka .bka-navlink.active { background: var(--selected); color: var(--text); }
+.bka .bka-account { margin-top: auto; padding: 16px 12px 0; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.bka .bka-account span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; color: var(--text-3); }
+.bka .bka-account a, .bka .bka-linkbtn { display: inline-flex; align-items: center; min-height: 32px; padding: 0; border: 0; background: none; color: var(--text); font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.bka .bka-main { padding: 24px 32px 48px; max-width: 1180px; width: 100%; box-sizing: border-box; }
+.bka .bka-bottom { display: none; }
+.bka .bka-skiplink { position: absolute; left: -9999px; z-index: 20; }
+.bka .bka-skiplink:focus { left: 8px; top: 8px; padding: 8px 12px; background: var(--page); border-radius: 8px; }
+
+/* Page header */
+.bka .bka-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; margin-bottom: 20px; }
+.bka .bka-head-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.bka .bka-back { display: inline-block; padding: 4px 0; margin-bottom: 4px; font-weight: 600; }
+.bka .bka-subhead { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; margin: -8px 0 20px; color: var(--text-2); }
+
+/* Buttons */
+.bka .bka-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 38px; margin: 0; padding: 8px 16px; border: 0; border-radius: 8px; background: var(--control); color: var(--text); font: inherit; font-weight: 700; line-height: 1.2; text-decoration: none; text-transform: none; letter-spacing: 0; cursor: pointer; transition: background-color 150ms ease-out; }
+.bka .bka-btn:hover { background: var(--control-hover); }
+.bka .bka-btn:active { background: var(--control-pressed); }
+.bka .bka-btn-primary { background: var(--lead); color: var(--on-lead); }
+.bka .bka-btn-primary:hover { background: var(--lead-hover); }
+.bka .bka-btn-primary:active { background: var(--lead-pressed); }
+.bka .bka-btn-danger { background: var(--danger); color: var(--on-danger); }
+.bka .bka-btn-danger:hover { background: var(--danger-hover); }
+.bka .bka-btn-danger:active { background: var(--danger-pressed); }
+.bka .bka-btn:disabled { background: var(--action-disabled); color: var(--on-action-disabled); cursor: default; }
+
+/* Forms */
+.bka input:not([type='checkbox']):not([type='file']), .bka select, .bka textarea { display: block; width: 100%; min-height: 40px; margin: 0; padding: 8px 12px; box-sizing: border-box; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--page); color: var(--text); font: inherit; box-shadow: none; }
+.bka textarea { resize: vertical; }
+.bka input[type='checkbox'] { width: 20px; height: 20px; margin: 1px 0 0; flex: none; accent-color: var(--lead); }
+.bka .bka-field { margin-bottom: 14px; }
+.bka .bka-field > label, .bka .bka-nib span { display: block; margin-bottom: 4px; font-weight: 700; font-size: 14px; color: var(--text); }
+.bka .bka-hint { margin-top: 4px; }
+.bka .bka-field-bad input, .bka .bka-field-bad select, .bka .bka-field-bad textarea { border-color: var(--danger) !important; }
+.bka .bka-error-text { display: block; margin-top: 4px; color: var(--danger-ink); font-weight: 600; font-size: 13px; }
+.bka .bka-check { display: flex; gap: 10px; align-items: flex-start; min-height: 32px; margin-bottom: 10px; font-weight: 600; cursor: pointer; }
+.bka .bka-check small { font-weight: 400; margin-top: 0; }
+.bka .bka-banner { padding: 10px 12px; border-radius: 8px; }
+.bka .bka-banner-bad { background: var(--danger-tint); color: var(--danger-ink); font-weight: 600; }
+.bka .bka-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+.bka .bka-three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 8px; }
+.bka .bka-narrow { max-width: 640px; }
+
+/* Panels and layout */
+.bka .bka-panel { display: block; margin: 0 0 20px; padding: 16px; border: 1px solid var(--line); border-radius: 12px; }
+.bka .bka-panel-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
+.bka details.bka-panel summary { font-weight: 700; cursor: pointer; }
+.bka details.bka-panel[open] summary { margin-bottom: 12px; }
+.bka .bka-cols { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 0 20px; align-items: start; }
+.bka .bka-order { grid-template-areas: 'main side' 'history side'; grid-template-rows: auto 1fr; }
+.bka .bka-order > :nth-child(1) { grid-area: main; }
+.bka .bka-order > :nth-child(2) { grid-area: side; }
+.bka .bka-order > :nth-child(3) { grid-area: history; }
+.bka .bka-home { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 20px; align-items: stretch; }
+.bka .bka-wide { grid-column: 1 / -1; }
+.bka .bka-hero { margin-bottom: 20px; padding: 20px; border-radius: 12px; background: var(--lead); color: var(--on-lead); }
+.bka .bka-hero p { margin: 0; color: var(--on-lead-2); font-weight: 600; }
+.bka .bka-hero strong { display: block; margin: 8px 0; font-size: 40px; line-height: 1.1; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.bka .bka-links li + li { border-top: 1px solid var(--line); }
+.bka .bka-links a { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 40px; color: var(--text); font-weight: 600; text-decoration: none; }
+.bka .bka-links a:hover { background: var(--surface-2); }
+
+/* Chart */
+.bka .bka-chart { display: block; max-width: none; overflow: visible; }
+.bka .bka-chart line { stroke: var(--line); }
+.bka .bka-chart text { fill: var(--text-3); font-size: 12px; }
+.bka .bka-chart .bka-bar { fill: var(--lead); }
+.bka .bka-chart .bka-dim { fill: var(--line-strong); }
+.bka .bka-chart .bka-hit { fill: transparent; }
+.bka .bka-more summary { min-height: 32px; padding-top: 6px; font-weight: 600; cursor: pointer; }
+.bka .bka-scroll { max-height: 260px; overflow: auto; }
+.bka .bka-plain { width: 100%; border-collapse: collapse; }
+.bka .bka-plain th, .bka .bka-plain td { padding: 4px 8px 4px 0; border: 0; text-align: left; }
+
+/* Lists and tables */
+.bka .bka-toolbar { display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; }
+.bka .bka-toolbar .bka-search { max-width: 420px; }
+.bka .bka-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.bka .bka-chips button { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; margin: 0; padding: 4px 12px; border: 1px solid var(--line); border-radius: 17px; background: var(--page); color: var(--text-2); font: inherit; font-weight: 600; cursor: pointer; }
+.bka .bka-chips button:hover { background: var(--surface-2); }
+.bka .bka-chips button[aria-pressed='true'] { background: var(--selected); border-color: var(--text); color: var(--text); }
+.bka .bka-count { font-variant-numeric: tabular-nums; color: var(--text-3); }
+.bka .bka-table { width: 100%; border-collapse: collapse; margin: 0; border: 0; }
+.bka .bka-table th, .bka .bka-table td { padding: 10px 12px 10px 0; border: 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; background: none; }
+.bka .bka-table th { color: var(--text-3); font-size: 13px; font-weight: 700; }
+.bka .bka-table td { overflow-wrap: anywhere; }
+.bka .bka-table .bka-num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bka .bka-table th:last-child, .bka .bka-table td:last-child { padding-right: 0; }
+.bka .bka-status { display: inline-block; font-weight: 700; font-size: 13px; color: var(--text-2); }
+.bka .bka-tone-warn, .bka .bka-tone-bad, .bka .bka-tone-info, .bka .bka-tone-good { padding: 2px 8px; border-radius: 6px; }
+.bka .bka-tone-warn { background: var(--warning-tint); color: var(--warning-ink); }
+.bka .bka-tone-bad { background: var(--danger-tint); color: var(--danger-ink); }
+.bka .bka-tone-info { background: var(--info-tint); color: var(--info-ink); }
+.bka .bka-tone-good { padding: 0; color: var(--success-ink); }
+.bka .bka-pager { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-top: 12px; color: var(--text-3); }
+.bka .bka-product { display: flex; align-items: center; gap: 12px; text-align: left; }
+.bka .bka-thumb { width: 56px; height: 56px; flex: none; object-fit: contain; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); box-sizing: border-box; }
+.bka .bka-broken { display: inline-block; background: var(--surface-2); color: transparent; }
+
+/* Order */
+.bka .bka-lines li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 4px 16px; padding: 10px 0; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.bka .bka-lines q { display: block; margin-top: 4px; color: var(--text-2); overflow-wrap: anywhere; }
+.bka .bka-money { margin: 12px 0 0; font-variant-numeric: tabular-nums; }
+.bka .bka-money div { display: flex; justify-content: space-between; gap: 16px; padding: 2px 0; }
+.bka .bka-money dt, .bka .bka-money dd { margin: 0; font-weight: inherit; }
+.bka .bka-money .bka-total { margin-top: 6px; padding-top: 8px; border-top: 1px solid var(--line); font-size: 18px; font-weight: 700; }
+.bka .bka-timeline { margin-top: 16px; }
+.bka .bka-timeline li { padding: 10px 0; border-top: 1px solid var(--line); }
+.bka .bka-timeline p { margin: 0; }
+
+/* Cards: reviews and messages */
+.bka .bka-cards li { padding: 16px 0; border-bottom: 1px solid var(--line); max-width: 760px; overflow-wrap: anywhere; }
+.bka .bka-card-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 4px; }
+.bka .bka-cards .bka-row { margin-top: 10px; }
+.bka .bka-stars { color: var(--lead); letter-spacing: 1px; }
+.bka .bka-photos { display: flex; flex-wrap: wrap; gap: 8px; }
+.bka .bka-photos img { width: 96px; height: 96px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); }
+
+/* Product form */
+.bka .bka-picture { display: flex; gap: 14px; padding: 10px 0; }
+.bka .bka-picture .bka-thumb { width: 88px; height: 88px; }
+.bka .bka-picture .bka-row { margin-top: 8px; }
+.bka .bka-file { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.bka label.bka-btn:has(+ .bka-file:focus-visible) { outline: 2px solid var(--focus); outline-offset: 2px; }
+.bka .bka-nib { display: grid; grid-template-columns: 90px minmax(0, 1fr) auto; gap: 8px; align-items: end; margin-bottom: 10px; }
+.bka .bka-savebar { position: sticky; bottom: 0; z-index: 5; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding: 12px 0; border-top: 1px solid var(--line); background: var(--page); }
+
+/* Empty, loading, dialog, toast */
+.bka .bka-empty { padding: 32px 0; max-width: 460px; color: var(--text-2); }
+.bka .bka-empty h2 { margin-bottom: 8px; }
+.bka .bka-skeleton { min-height: 240px; }
+.bka .bka-skeleton div { height: 44px; margin-bottom: 10px; border-radius: 8px; background: var(--surface-2); }
+.bka .bka-dialog { width: min(440px, calc(100vw - 24px)); max-height: 88vh; padding: 20px; box-sizing: border-box; overflow: auto; border: 0; border-radius: 16px; background: var(--page); color: var(--text); box-shadow: var(--shadow-2); }
+.bka .bka-dialog::backdrop { background: #00000066; }
+.bka .bka-dialog h2 { margin-bottom: 12px; overflow-wrap: anywhere; }
+.bka .bka-dialog-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.bka .bka-morelist { display: flex; flex-direction: column; }
+.bka .bka-dialog .bka-account { padding-left: 12px; margin-top: 12px; }
+.bka .bka-toast-slot { position: fixed; right: 16px; bottom: 16px; z-index: 30; pointer-events: none; }
+.bka .bka-toast { margin: 0; max-width: 340px; padding: 12px 16px; border-radius: 10px; background: var(--text); color: var(--page); font-weight: 600; box-shadow: var(--shadow-2); }
+
+/* Sign in */
+.bka .bka-signin { display: flex; justify-content: center; align-items: flex-start; padding: 12vh 16px 32px; }
+.bka .bka-signin-box { width: 100%; max-width: 360px; }
+.bka .bka-signin h1 { margin-bottom: 20px; }
+.bka .bka-signin form { display: flex; flex-direction: column; align-items: stretch; }
+.bka .bka-signin form > a { margin-top: 16px; align-self: center; }
+
+/* Tablet and phone */
+@media (max-width: 1000px) {
+  .bka .bka-cols { grid-template-columns: minmax(0, 1fr); }
+  .bka .bka-order { grid-template-areas: 'main' 'side' 'history'; grid-template-rows: none; }
+}
+@media (max-width: 760px) {
+  .bka .bka-shell { display: block; }
+  .bka .bka-side { display: none; }
+  .bka .bka-main { padding: 16px 16px calc(88px + env(safe-area-inset-bottom)); }
+  .bka .bka-bottom { display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; padding: 4px 4px calc(4px + env(safe-area-inset-bottom)); background: var(--surface); border-top: 1px solid var(--line); }
+  .bka .bka-bottom .bka-navlink { flex-direction: column; justify-content: center; gap: 2px; min-height: 48px; padding: 4px 0; font-size: 12px; }
+  .bka .bka-home { grid-template-columns: minmax(0, 1fr); }
+  .bka input:not([type='checkbox']):not([type='file']), .bka select, .bka textarea { font-size: 16px; min-height: 44px; }
+  .bka .bka-btn, .bka .bka-chips button, .bka .bka-links a, .bka .bka-check, .bka .bka-account a, .bka .bka-linkbtn, .bka .bka-back, .bka .bka-more summary { min-height: 44px; }
+  .bka .bka-back { display: inline-flex; align-items: center; }
+  .bka .bka-chips { flex-wrap: nowrap; overflow-x: auto; padding: 2px; }
+  .bka .bka-chips button { flex: none; border-radius: 22px; }
+  .bka .bka-pair { grid-template-columns: minmax(0, 1fr); }
+  /* Each table row becomes a small card. */
+  .bka .bka-table, .bka .bka-table tbody, .bka .bka-table tr, .bka .bka-table td { display: block; }
+  .bka .bka-table thead { display: none; }
+  .bka .bka-table tr { padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .bka .bka-table td { display: flex; justify-content: space-between; gap: 12px; padding: 2px 0; border: 0; text-align: right; }
+  .bka .bka-table td::before { content: attr(data-label); color: var(--text-3); font-size: 13px; text-align: left; }
+  .bka .bka-table td:first-child { display: block; text-align: left; padding-bottom: 4px; }
+  .bka .bka-table td:first-child::before { content: none; }
+  .bka .bka-table td > div:empty { display: none; }
+  .bka .bka-table a.bka-strong { display: inline-block; min-height: 24px; }
+  .bka .bka-lines li { grid-template-columns: minmax(0, 1fr) auto; }
+  .bka .bka-lines li > div { grid-column: 1 / -1; }
+  .bka .bka-savebar { bottom: calc(57px + env(safe-area-inset-bottom)); }
+  .bka .bka-toast-slot { left: 16px; bottom: 76px; }
+  .bka .bka-dialog { width: 100%; max-width: 100%; margin: auto 0 0; border-radius: 16px 16px 0 0; }
+  .bka .bka-dialog-actions .bka-btn { flex: 1 1 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bka .bka-btn { transition: none; }
+}

@@ -1,0 +1,16 @@
+# Keep the image small and, above all, keep secrets and uploaded files out of it.
+.git
+.github
+**/node_modules
+client/dist
+server/uploads
+server/test
+server/test-support
+docs
+tools
+qa
+e2e
+backups
+.env
+.env.*
+**/*.log

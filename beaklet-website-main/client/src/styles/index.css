@@ -1,0 +1,12 @@
+/*
+  Order matters:
+  1. base.css     page defaults the old WordPress theme used to provide
+  2. legacy/*     the Beaklet stylesheet, carried over unchanged from the old site
+  3. chrome.css   header + footer layout (the old site got this from the page builder)
+  4. app.css      styles for things that are new in this version (cart page, checkout, form notes)
+*/
+@import './base.css';
+@import './legacy/beaklet.css';
+@import './legacy/sections.css';
+@import './chrome.css';
+@import './app.css';

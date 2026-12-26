@@ -1,0 +1,53 @@
+# The whole shop on one machine: the app plus its database.  docker compose up --build
+# Then open http://localhost:4000. Secrets come from a .env file next to this one (see .env.example).
+# Backups: sh scripts/backup.sh   Restore: sh scripts/restore.sh (see docs/BACKUP_AND_RECOVERY.md)
+x-logging: &logging
+  driver: json-file
+  options: { max-size: '10m', max-file: '5' } # logs cannot fill the disk
+
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    ports:
+      # Only this machine can reach it: put a web server with HTTPS in front (see docs/DEPLOYMENT.md).
+      - '127.0.0.1:4000:4000'
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      # These win over .env, which is written for development.
+      NODE_ENV: production
+      PORT: 4000
+      MONGODB_URI: mongodb://mongo:27017/beaklet
+      UPLOAD_DIR: /data/uploads
+      PUBLIC_URL: ${PUBLIC_URL:-http://localhost:4000}
+    volumes:
+      - uploads:/data/uploads
+    depends_on:
+      mongo:
+        condition: service_healthy
+    # The app needs no special rights on the machine.
+    security_opt: ['no-new-privileges:true']
+    cap_drop: [ALL]
+    mem_limit: 768m
+    stop_grace_period: 20s # time to finish requests in progress
+    logging: *logging
+
+  # No "ports" on purpose: only the app can reach the database.
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    security_opt: ['no-new-privileges:true']
+    logging: *logging
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ['CMD', 'mongosh', '--quiet', '--eval', 'db.adminCommand({ ping: 1 })']
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  mongo-data:
+  uploads:

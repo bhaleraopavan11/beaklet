@@ -1,0 +1,11 @@
+{
+  "name": "beaklet-e2e",
+  "private": true,
+  "description": "Browser journeys. Kept outside the workspaces so it does not affect the app's dependencies.",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1"
+  }
+}

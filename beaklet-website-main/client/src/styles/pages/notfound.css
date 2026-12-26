@@ -1,0 +1,7 @@
+/* Page not found: the same picture, sizes and spacing as the old theme's 404. */
+.utility-page { display: flex; flex-direction: column; align-items: center; padding: 144px 0; text-align: center; }
+.utility-page img { width: 267px; height: 267px; }
+.utility-page h1 { margin: 10.72px 0; font-size: 16px; font-weight: 500; line-height: 18.4px; color: #dfa14a; }
+.utility-page p { padding: 0 24px; line-height: 18.4px; }
+.utility-page a { margin-top: 40px; line-height: 18.4px; color: #2c45c4; }
+@media (max-width: 767px) { .utility-page { padding: 39px 0; } }

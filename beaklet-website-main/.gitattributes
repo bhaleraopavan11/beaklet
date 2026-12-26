@@ -1,0 +1,20 @@
+# Unix line endings in the repository and in every checkout, including Windows.
+* text=auto eol=lf
+
+# Never convert or diff these.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary
+*.ico binary
+*.mp4 binary
+*.webm binary
+*.mp3 binary
+*.glb binary
+*.woff binary
+*.woff2 binary
+*.pdf binary
+
+# Reference copy of the old site: keeps GitHub's language bar about our own code.
+docs/wordpress-reference/** linguist-vendored

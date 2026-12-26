@@ -1,0 +1,48 @@
+/* Home page (Elementor): rules that keyed on <main class=bkh> now key on the container with class bkh */
+.bkh { overflow-x: clip; }
+.bkh.e-con, .bkh > .e-con-inner { padding: 0; gap: 0; max-width: none; }
+.bkh .elementor-widget, .bkh .elementor-widget-container { margin: 0; padding: 0; width: 100%; }
+.bkc { --bk-page-ink: #2C45C4; }
+/* Elementor reset zeroed the picture gap */
+.bkc .bkc-split .bkc-split__fig { margin: 28px 0 0 !important; }
+/* Product page Elementor template (9 Dec 2026): the outer container is <main class="bkp">, so every main.bkp rule in
+   beaklet.css applies as it did. Only the container's own Elementor spacing is cancelled here. */
+main.bkp.e-con { --padding-top: 0px; --padding-right: 0px; --padding-bottom: 0px; --padding-left: 0px; --gap: 0px; --row-gap: 0px; --column-gap: 0px; display: block; padding: 0; }
+main.bkp.e-con > .elementor-element { width: 100%; max-width: 100%; margin: 0; }
+main.bkp.e-con > .elementor-element > .elementor-widget-container { margin: 0; padding: 0; }
+/* Shop (Elementor): coming-soon cards are blurred; the container class .bks carries the page look */
+.bks-card--soon .bks-card__art { filter: blur(6px); pointer-events: none; }
+.bks-card--soon .bks-chip { filter: none; }
+.bks-card--soon { cursor: default; }
+.bks.e-con, .bks.e-con > .e-con-inner { padding: 0; gap: 0; max-width: none; }
+.bks .elementor-widget { width: 100%; margin: 0; }
+/* beaklet.css balances text under <main>; the Elementor container is a div, so repeat it for .bks */
+.bks h1, .bks h2, .bks h3, .bks h4 { text-wrap: balance; }
+.bks p, .bks li { text-wrap: pretty; }
+/* Gift box (Elementor Single Product template for product 161). Wrapper container has class "bkgb".
+   Plain .bkgb rules in beaklet.css already apply; these are the main.bkgb rules, re-keyed. */
+.bkgb { --bk-page-ink: #2C45C4; }
+.bkgb form.cart .single_add_to_cart_button,
+.bkgb .woocommerce .single_add_to_cart_button {
+  background: var(--bk-blue) !important;
+  color: #fff !important;
+  border: none !important;
+}
+.bkgb form.cart .single_add_to_cart_button.woosb-disabled,
+.bkgb form.cart .single_add_to_cart_button:disabled {
+  background: #dcdfe6 !important;
+  color: #8b9099 !important;
+}
+.bkgb .bkgb-title,
+.bkgb .bkgb-how h2 { color: #17181c !important; }
+.bkgb .bkgb-how__n { color: var(--bk-blue) !important; }
+.bkgb .woosb-count { display: none !important; }
+@media (max-width: 700px) {
+  .bkgb .woosb-total { display: none !important; }
+}
+/* Elementor container: no padding or gaps, the sections carry their own */
+.bkgb.e-con { --padding-top: 0px; --padding-right: 0px; --padding-bottom: 0px; --padding-left: 0px; --gap: 0px; --row-gap: 0px; --column-gap: 0px; }
+.bkgb .elementor-widget { width: 100%; max-width: none; }
+
+/* lead 9 Dec: inside the Elementor product template Woo's `.woocommerce div.product form.cart` margins win; keep the old 22px top, 0 bottom */
+.woocommerce div.product .bkgb form.cart, .bkgb .bkgb-hero__build form.cart { margin: 22px 0 0; }

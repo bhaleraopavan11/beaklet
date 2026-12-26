@@ -1,0 +1,21 @@
+// The pages that exist on both sites, by short name.
+export const PAGES = {
+  home: '/',
+  shop: '/shop/',
+  hornbill: '/product/beaklet-hornbill/',
+  kyoto: '/product/beaklet-kyoto/',
+  santorini: '/product/beaklet-santorini/',
+  giftbox: '/product/gift-box/',
+  about: '/about/',
+  contact: '/contact/',
+  faq: '/faq/',
+  wishlist: '/wishlist/',
+  cart: '/cart/',
+  account: '/my-account/',
+  lostpw: '/my-account/lost-password/',
+  shipping: '/shipping-policy/',
+  refund: '/refund-and-returns/',
+  terms: '/terms-and-conditions/',
+  privacy: '/privacy-policy/',
+  notfound: '/zz-not-found/',
+};

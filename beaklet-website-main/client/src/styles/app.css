@@ -1,0 +1,21 @@
+/* Styles for parts that are new in the MERN version. */
+
+.bk-formnote { margin: 0; font-size: 13px; line-height: 1.4; }
+.bk-formnote--done { color: #1f7a4d; }
+.bk-formnote--error { color: #b3261e; }
+
+.bkm-cart, .bkm-wish { position: relative; }
+
+/* ---- home: "Coming soon" panels and the button that shows and hides them ---- */
+.bkh-panel__btn { display: inline-block; background: transparent; font: inherit; letter-spacing: inherit; cursor: pointer; padding: 12px 18px; border: 1px solid #fff; border-radius: 999px; color: #fff; text-decoration: none; }
+.bkh-panel__btn:hover, .bkh-panel__btn:focus-visible { background: #fff; color: #17181c; }
+@media (min-width: 901px) {
+  .bkh-panels .bkh-panel--soon:focus-within { flex-grow: 6; }
+  .bkh-panels .bkh-panel--soon:focus-within .bkh-panel__label { writing-mode: horizontal-tb; transform: none; left: 28px; right: 28px; bottom: 28px; white-space: normal; }
+  .bkh-panels .bkh-panel--soon:focus-within .bkh-panel__label span { display: block; margin-top: 10px; font: 600 11.5px/1 'Urbanist', sans-serif; letter-spacing: .2em; }
+}
+
+@keyframes bkh-slide-in { from { flex-grow: 0; opacity: 0; transform: translateX(40px); } }
+.bkh-panel--more { animation: bkh-slide-in .7s cubic-bezier(.22, .61, .36, 1); }
+@media (prefers-reduced-motion: reduce) { .bkh-panel--more { animation: none; } }
+@media (min-width: 901px) { .bkh-panels--rest { pointer-events: none; } }

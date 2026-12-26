@@ -1,0 +1,49 @@
+/* Gift box page: small additions on top of the old .bkgb / .woosb styling. */
+.bkgb .woosb-quantity-input-plus,
+.bkgb .woosb-quantity-input-minus { cursor: pointer; font: 600 16px/1 'Urbanist', sans-serif; padding: 0; }
+.bkgb .woosb-quantity-input-minus:disabled,
+.bkgb .woosb-quantity-input-plus:disabled { opacity: .4; cursor: not-allowed; }
+.bkgb .woosb-quantity input.woosb-qty { -moz-appearance: textfield; appearance: textfield; text-align: center; }
+.bkgb .screen-reader-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* keeps the hidden quantity labels inside their card, or they widen the whole phone page */
+.bkgb .woosb-product { position: relative; }
+
+.bkgb-nib { display: flex; align-items: center; gap: 8px; margin-top: 8px; font: 500 12.5px/1 'Urbanist', sans-serif; color: #6b6e74; }
+.bkgb-nib select {
+  min-height: 34px; padding: 0 26px 0 10px; border: 1px solid #dcdfe6; border-radius: 8px; background: #fff;
+  font: 500 13px/1 'Urbanist', sans-serif; color: #17181c;
+}
+.bkgb-nib select:focus-visible,
+.bkgb button:focus-visible,
+.bkgb textarea:focus-visible,
+.bkgb input:focus-visible { outline: 2px solid var(--bk-blue); outline-offset: 2px; }
+
+.bkgb-loaderr, .bkgb-status { margin: 18px 0; font: 500 13.5px/1.4 'Urbanist', sans-serif; color: #5c5647; }
+.bkgb-note { margin: 16px 0 0; font: 600 13px/1.3 'Urbanist', sans-serif; color: #17181c; }
+.bkgb-note textarea { display: block; box-sizing: border-box; width: 100%; margin-top: 8px; padding: 10px 12px; border: 1px solid #dcdfe6; border-radius: 8px; font: 500 14px/1.4 'Urbanist', sans-serif; resize: vertical; }
+
+/* the words under the box: the old theme set them small, with amber headings */
+.bkgb .bkgb-desc h2, .bkgb .bkgb-desc h3 { font: 500 15px/1.75 'Urbanist', sans-serif; color: #DFA14A; margin: 15px 0; }
+.bkgb .bkgb-desc h2 { margin-top: 0; }
+.bkgb .bkgb-desc p { margin: 0 0 15px; font-size: 15px; line-height: 1.75; }
+
+@media (max-width: 900px) {
+  .bkgb-nib { justify-content: center; flex-wrap: wrap; }
+  .bkgb-nib span { display: none; }
+}
+
+/* The old bundle plugin drew smaller pictures and a smaller title than the legacy rules alone give. */
+.bkgb .bkgb-title { font-size: 34px; line-height: 1.2; }
+.bkgb .woosb-thumb img { width: 40px; height: 40px; margin: 0 auto; box-sizing: border-box; }
+.bkgb .single_add_to_cart_button { min-height: 54px; border-radius: 6px; }
+@media (min-width: 701px) {
+  .bkgb .woosb-product { min-height: 73.5px; box-sizing: border-box; }
+  .bkgb .woosb-products, .bkgb .woosb-summary { margin-bottom: 15px; }
+  .bkgb .woosb-quantity-input-plus, .bkgb .woosb-quantity-input-minus { width: 40px; }
+}
+@media (max-width: 700px) {
+  .bkgb .woosb-product { min-height: 256px; box-sizing: border-box; }
+  .bkgb .woosb-quantity { margin-top: auto; margin-bottom: 48px; }
+  .bkgb .woosb-quantity-input-plus, .bkgb .woosb-quantity-input-minus, .bkgb .woosb-quantity input.woosb-qty { width: 40px; }
+  .bkgb .single_add_to_cart_button { min-height: 48px; padding: 14px 26px; font-size: 14px; }
+}

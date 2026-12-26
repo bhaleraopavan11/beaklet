@@ -1,0 +1,20 @@
+# Same spacing and line endings in every editor, so diffs only show real changes.
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+indent_style = space
+indent_size = 2
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+# Two spaces at the end of a line mean "new line" in Markdown.
+[*.md]
+trim_trailing_whitespace = false
+
+# Carried over from the old site exactly as it was.
+[{client/src/styles/legacy/**,docs/wordpress-reference/**}]
+indent_style = unset
+insert_final_newline = unset
+trim_trailing_whitespace = unset

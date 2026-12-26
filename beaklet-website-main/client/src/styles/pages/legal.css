@@ -1,0 +1,2 @@
+/* The policy pages' lists had the old theme's space above and below them. */
+.bkc-legal__sec ul { margin: 16px 0; }

@@ -1,0 +1,43 @@
+/* Home page. The first block is the hero's "clean" look the old site applied with an inline style. */
+body.home .bklp.bk-clean{width:100%;margin-left:0;--ink:#112620;transition:background-color .32s ease}
+.bk-clean #bklp-stage .bklp__artwrap{inset:0!important;width:100%!important;height:100%!important}
+.bk-clean #bklp-stage video.bklp__art{object-fit:cover;object-position:55% 50%}
+.bk-clean #bklp-stage [data-key=hornbill] video.bklp__art{object-position:100% 50%}
+.bk-clean #bklp-stage [data-key=santorini] video.bklp__art{object-position:94% 50%}
+.bk-clean #bklp-stage .bklp__scrim{background:linear-gradient(180deg,rgba(9,14,20,.59),rgba(9,14,20,.49) 6%,transparent 17%),linear-gradient(0deg,rgba(9,14,20,.69),rgba(9,14,20,.55) 6%,transparent 17%)}
+.bk-clean .bklp__block{isolation:isolate;text-shadow:0 1px 4px #000a,0 1px 10px #0007}
+.bk-clean .bklp__block:before{content:'';position:absolute;inset:-75% -50% -95% -64%;background:radial-gradient(ellipse 49% 49% at 48% 52%,rgba(9,15,23,.7),rgba(9,15,23,.56) 47%,rgba(9,15,23,.26) 73%,transparent);z-index:-1;pointer-events:none}
+.bk-clean .bklp__ch:not(.on){color:rgba(251,248,242,.86)!important}
+.bk-clean .bklp__plate{background:linear-gradient(#ecd89e,#bc9e56);text-shadow:none}
+#bklp-stage .bklp__scene,#bklp-stage .bklp__artwrap{filter:none!important;transform:none!important;will-change:auto!important}
+@media(max-width:700px){
+ body.home .bklp.bk-clean{display:flex;flex-direction:column;height:auto!important;min-height:calc(100svh - 60px - env(safe-area-inset-bottom));background:var(--ink)}
+ .bk-clean #bklp-stage{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:1;flex:none}
+ .bk-clean #bklp-stage .bklp__scrim{background:linear-gradient(180deg,rgba(7,12,19,.58),rgba(7,12,19,.25) 11%,transparent 23%),linear-gradient(0deg,var(--ink),transparent 9%)}
+ body.home .bklp.bk-clean .bklp__block{position:relative;inset:auto;width:85%;max-width:none;margin:clamp(16px,6vw,32px) auto 0;gap:clamp(11px,3.4vw,18px);text-shadow:none;flex:none}
+ .bk-clean .bklp__block:before{display:none}
+ .bk-clean .bklp__title--city .bklp__l1{font-size:clamp(24px,7.3vw,36px);letter-spacing:-.018em;line-height:1.06}
+ .bk-clean .bklp__lede{font-size:clamp(14px,3.58vw,17px);line-height:1.5;text-shadow:none;color:#eeeff1;letter-spacing:0}
+ .bk-clean .bklp__lede a{padding:0;display:inline}
+ .bk-clean .bklp__plate{max-width:100%;padding:14px 20px;box-shadow:none}
+ .bk-clean .bklp__plate em{font-size:clamp(10px,2.9vw,12px)}
+ body.home .bk-clean .bklp__chapters{position:relative;inset:auto;transform:none;display:flex;justify-content:space-between;align-items:center;gap:4px;width:88%;max-width:none;margin:auto auto 0;padding:clamp(16px,5vw,38px) 0 clamp(14px,6vw,32px);flex:none}
+ body.home .bk-clean .bklp__ch{font-size:clamp(9px,2.58vw,12px)!important;letter-spacing:.075em;gap:4px;text-shadow:none;min-height:40px}
+ body.home .bk-clean .bklp__ch i{font-size:inherit}
+ body.home .bk-clean .bklp__mute{top:calc(100vw - 72px);bottom:auto;right:6%;background:#0c111b87}
+}
+
+/* New in the React version: the scene swap is a plain cross-fade (no blur or zoom on the film),
+   and each scene shows its poster behind the film so a slow or failed film is never a black box. */
+.bklp__scene{transition:opacity .9s ease,visibility .9s}
+.bklp__artwrap{background-size:cover;background-position:55% 50%;background-repeat:no-repeat}
+.bklp__scene[data-key=hornbill] .bklp__artwrap{background-position:100% 50%}
+.bklp__scene[data-key=santorini] .bklp__artwrap{background-position:94% 50%}
+@media(prefers-reduced-motion:reduce){.bklp__scene{transition:none}}
+
+/* The old theme let the drawing beside "Why does a Beaklet exist?" fill its whole column. */
+body.home .bkh-quote__mark { max-width: 100%; }
+@media (max-width: 900px) { body.home .bkh-quote__mark { max-width: 420px; } }
+
+/* The "tell me when it lands" button was the old theme's large one. */
+@media (min-width: 701px) { body.home .bkh-notify .bkp-notify__form button { padding: 18px; font-size: 18px; line-height: 18px; } }
